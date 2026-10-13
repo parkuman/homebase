@@ -12,6 +12,7 @@ let
   # only link tracked config; ~/.pi/agent also holds runtime state (auth, sessions)
   tracked = [
     "settings.json"
+    "claude-bridge.json"
     "extensions"
     "themes"
   ];

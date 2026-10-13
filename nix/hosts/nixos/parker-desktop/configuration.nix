@@ -122,12 +122,6 @@
     ];
   };
 
-  boot.kernelParams = [
-    "amdgpu.ppfeaturemask=0xffffffff"
-    "amdgpu.dc=1"
-    "amdgpu.dpm=1"
-  ];
-
   unfreePackages = [
     "claude-code"
     "discord"

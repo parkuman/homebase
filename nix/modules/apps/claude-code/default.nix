@@ -1,13 +1,12 @@
-# Claude Code: Anthropic's agentic coding CLI (`claude`).
+# Claude Code: Anthropic's agentic coding CLI (`claude`), from the
+# claude-code-nix flake (github:sadjow/claude-code-nix), which tracks upstream
+# releases hourly and ships a self-contained native binary.
 #
-# Claude Code is unfree. It is installed here via home.packages, which uses the
-# global NixOS `pkgs` (home-manager.useGlobalPkgs = true), so its license is
-# allowed by the host's `unfreePackages` list in
-# hosts/nixos/parker-desktop/configuration.nix (see modules/shared/unfree.nix).
-# A home-manager module cannot declare that itself: setting `nixpkgs.config`
-# here would be ignored and warns to that effect.
-{ pkgs, ... }:
+# Requires `claude-code` in home-manager extraSpecialArgs. Because the flake
+# instantiates the package with `allowUnfree = true` itself, this does not need
+# an entry in the host's `unfreePackages` list (unlike the nixpkgs build).
+{ pkgs, claude-code, ... }:
 
 {
-  home.packages = [ pkgs.claude-code ];
+  home.packages = [ claude-code.packages.${pkgs.stdenv.hostPlatform.system}.default ];
 }
