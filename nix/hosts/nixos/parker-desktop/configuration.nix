@@ -123,7 +123,6 @@
   };
 
   unfreePackages = [
-    "claude-code"
     "discord"
     "obsidian"
     "proton-pass-cli"
@@ -146,6 +145,12 @@
     "nix-command"
     "flakes"
   ];
+
+  fileSystems."/data" = {
+    device = "/dev/disk/by-uuid/c8810592-a7e6-45f6-9906-2f45aaf94fdf";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
 
   # DO NOT CHANGE. Installed April 2nd 2026
   system.stateVersion = "25.11";
