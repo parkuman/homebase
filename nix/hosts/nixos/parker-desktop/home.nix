@@ -12,6 +12,7 @@ let
     nvim = "nvim";
     ghostty = "ghostty";
     opencode = "opencode";
+    rex = "rex";
   };
 in
 
