@@ -29,6 +29,8 @@
     };
     # TEMP: nixpkgs PR #593266 (immich-public-proxy 4.2.0) for testing; remove once merged
     nixpkgs-ipp.url = "github:r-ryantm/nixpkgs/4c8674ef854039e4d6cdc80fbe11db2b1b0f7914";
+    # TEMP: nixpkgs PR #597185 (rex-server, rex-terminal) for testing; remove once merged
+    nixpkgs-rex.url = "github:NixOS/nixpkgs/d1f80c233a9985b4d7c632d8585c311b2d479d8d";
     # `stable` branch tracks the latest release
     pi = {
       url = "github:earendil-works/pi/stable";
@@ -45,10 +47,13 @@
       ragenix,
       pi,
       nixpkgs-ipp,
+      nixpkgs-rex,
       ...
     }:
     let
       user = import ./lib/user.nix;
+      # TEMP: Rex from nixpkgs PR #597185; import into any host, then set programs.rex.*
+      rexModule = import ./modules/apps/rex { inherit nixpkgs-rex; };
     in
     {
       darwinConfigurations = {
@@ -56,6 +61,7 @@
           system = "aarch64-darwin";
           specialArgs = { inherit user; };
           modules = [
+            rexModule
             ./hosts/macos/parker-m3/configuration.nix
           ];
         };
