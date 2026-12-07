@@ -124,6 +124,9 @@
 
   unfreePackages = [
     "discord"
+    # in current nixpkgs `discord` is a wrapper; the unfree license sits on
+    # the inner derivation, which is what allowUnfreePredicate sees
+    "discord-unwrapped"
     "obsidian"
     "proton-pass-cli"
     "steam"
