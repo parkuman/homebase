@@ -130,6 +130,31 @@
     "steam-unwrapped"
   ];
 
+  # Steam downloads: Linux resets cwnd to the initial window after an idle gap,
+  # which turns Steam's bursty chunk downloader into a sawtooth on Wi-Fi.
+  boot.kernelModules = [ "tcp_bbr" ];
+  boot.kernel.sysctl = {
+    "net.ipv4.tcp_congestion_control" = "bbr";
+    "net.core.default_qdisc" = "fq";
+    "net.ipv4.tcp_slow_start_after_idle" = 0;
+    "net.ipv4.tcp_reordering" = 12;
+    "net.ipv4.tcp_mtu_probing" = 1;
+    "net.core.rmem_max" = 33554432;
+    "net.core.wmem_max" = 33554432;
+    "net.ipv4.tcp_rmem" = "4096 131072 33554432";
+    "net.ipv4.tcp_wmem" = "4096 65536 33554432";
+    "vm.swappiness" = 10; # keep anon memory out of the 4 G swap
+  };
+
+  # 4 G swap partition sits on the same NVMe as / and was thrashing at 65-90 MB/s.
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+    priority = 100;
+  };
+
+  networking.networkmanager.wifi.powersave = false;
+
   environment.systemPackages =
     with pkgs;
     [

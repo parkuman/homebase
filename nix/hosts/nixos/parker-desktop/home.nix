@@ -87,9 +87,21 @@ in
   };
   programs.zoxide.enable = true;
 
-  xdg.configFile = builtins.mapAttrs (name: subpath: {
-    source = create_symlink "${dotfiles_config}/${subpath}";
-    recursive = true;
-  }) configs;
+  xdg.configFile =
+    (builtins.mapAttrs (name: subpath: {
+      source = create_symlink "${dotfiles_config}/${subpath}";
+      recursive = true;
+    }) configs)
+    // {
+      # KDE's file indexer re-indexed ~65 GB of games and thrashed swap on the
+      # same NVMe Steam downloads to -> download sawtooth. Matches what
+      # `balooctl6 disable` writes.
+      "baloofilerc".text = ''
+        [Basic Settings]
+        Indexing-Enabled=false
 
+        [General]
+        dbVersion=2
+      '';
+    };
 }
