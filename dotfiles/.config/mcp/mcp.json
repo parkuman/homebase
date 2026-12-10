@@ -34,7 +34,31 @@
         "-i",
         "-e",
         "LOKI_URL=https://loki.infra.circleci.com",
+        "-e",
+        "SSL_CERT_FILE=/certs/ca.pem",
+        "-v",
+        "/Users/parker/.cato-root-ca.pem:/certs/ca.pem:ro",
         "loki-mcp-server:latest"
+      ],
+      "lifecycle": "lazy"
+    },
+    "grafana": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "GRAFANA_URL=https://grafana.infra.circleci.com",
+        "-e",
+        "GRAFANA_SERVICE_ACCOUNT_TOKEN",
+        "-e",
+        "SSL_CERT_FILE=/certs/ca.pem",
+        "-v",
+        "/Users/parker/.cato-root-ca.pem:/certs/ca.pem:ro",
+        "grafana/mcp-grafana",
+        "-t",
+        "stdio"
       ],
       "lifecycle": "lazy"
     },
