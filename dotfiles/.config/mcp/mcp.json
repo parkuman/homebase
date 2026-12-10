@@ -26,22 +26,6 @@
       "args": ["-y", "mcp-remote", "https://mcp.linear.app/mcp"],
       "lifecycle": "lazy"
     },
-    "loki": {
-      "command": "docker",
-      "args": [
-        "run",
-        "--rm",
-        "-i",
-        "-e",
-        "LOKI_URL=https://loki.infra.circleci.com",
-        "-e",
-        "SSL_CERT_FILE=/certs/ca.pem",
-        "-v",
-        "/Users/parker/.cato-root-ca.pem:/certs/ca.pem:ro",
-        "loki-mcp-server:latest"
-      ],
-      "lifecycle": "lazy"
-    },
     "grafana": {
       "command": "docker",
       "args": [
